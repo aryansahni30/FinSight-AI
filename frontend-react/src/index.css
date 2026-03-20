@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F0F2FF;
+  color: #0F1629;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C7D2FE; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #A5B4FC; }
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(99,102,241,0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(99,102,241,0); }
+  100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+@keyframes flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up  { animation: slideUp  0.4s cubic-bezier(.22,1,.36,1) both; }
+.slide-in  { animation: slideIn  0.35s cubic-bezier(.22,1,.36,1) both; }
+.fade-in   { animation: fadeIn   0.3s ease both; }
+.spin      { animation: spin 0.8s linear infinite; display: inline-block; }
+.count-up  { animation: countUp 0.5s cubic-bezier(.22,1,.36,1) both; }
+
+/* ── Glass ────────────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+.glass-dark {
+  background: rgba(15, 22, 41, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(99,102,241,0.2);
+}
+
+/* ── Gradient text ────────────────────────────────────────────────────────── */
+.grad-text {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animated gradient button ─────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6, #7C3AED);
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+}
+.btn-primary:hover:not(:disabled) {
+  animation: flow 2s ease infinite;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.btn-primary:disabled { background: #E2E8F0; color: #94A3B8; box-shadow: none; cursor: not-allowed; }
+
+/* ── Page background ──────────────────────────────────────────────────────── */
+.page-bg {
+  background:
+    radial-gradient(ellipse 70% 50% at 30% -10%, rgba(139,92,246,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 90%,  rgba(99,102,241,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 70%,  rgba(168,85,247,0.06) 0%, transparent 50%),
+    #F0F2FF;
+}
+
+/* ── Timeline ─────────────────────────────────────────────────────────────── */
+.timeline-track {
+  position: relative;
+}
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #E0E7FF 0%, #C7D2FE 40%, #E0E7FF 100%);
+  z-index: 0;
+}
+
+/* Active step pulse */
+.step-running {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ── Shimmer skeleton ─────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #E8ECFF 25%, #F0F3FF 50%, #E8ECFF 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ── Prose styles for markdown ────────────────────────────────────────────── */
+.prose-report h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4338CA;
+  margin: 1rem 0 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #E0E7FF;
+}
+.prose-report h3 {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6366F1;
+  margin: 0.75rem 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.prose-report p  { margin-bottom: 0.5rem; line-height: 1.65; color: #374151; }
+.prose-report strong { color: #1E2433; font-weight: 600; }
+.prose-report em { color: #6366F1; font-style: normal; font-weight: 500; }
+.prose-report code {
+  background: #EEF2FF;
+  color: #4338CA;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.78em;
+  font-family: 'JetBrains Mono', monospace;
+}
+.prose-report ul { margin: 0.4rem 0 0.6rem 0; padding-left: 0; list-style: none; }
+.prose-report ul li {
+  padding-left: 1.1rem;
+  position: relative;
+  margin-bottom: 0.25rem;
+  color: #374151;
+  line-height: 1.6;
+}
+.prose-report ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: #A5B4FC;
+  font-weight: 700;
+}
+.prose-report ol { margin: 0.4rem 0 0.6rem 1rem; }
+.prose-report ol li { margin-bottom: 0.25rem; color: #374151; }
+
+/* ── Verdict metric cards ─────────────────────────────────────────────────── */
+.metric-card {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(224,231,255,0.8);
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.12);
+}
+
+/* ── Section label ────────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}

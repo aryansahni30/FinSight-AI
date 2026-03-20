@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(source venv/bin/activate)",
+      "Bash(python -c \":*)",
+      "Bash(npm run:*)",
+      "Bash(/Users/aryansahni/FinSight-AI/venv/bin/pip show:*)",
+      "Bash(/Users/aryansahni/FinSight-AI/venv/bin/pip install:*)",
+      "Bash(/Users/aryansahni/FinSight-AI/venv/bin/python -c \"import yfinance; print\\(yfinance.__version__\\)\")",
+      "Bash(python3 -c \"import yfinance; print\\(yfinance.__version__\\)\")",
+      "Bash(/Users/aryansahni/FinSight-AI/venv/bin/python3 -c \"import yfinance; print\\(yfinance.__version__\\)\")",
+      "Bash(/Users/aryansahni/FinSight-AI/venv/bin/python3 -c \"import yfinance; print\\(''''yfinance'''', yfinance.__version__\\)\")",
+      "Bash(/Users/aryansahni/FinSight-AI/venv/bin/python3 -c \":*)",
+      "Bash(grep -v \"^$\")",
+      "Bash(npm install:*)"
+    ]
+  }
+}
