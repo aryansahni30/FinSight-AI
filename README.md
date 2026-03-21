@@ -4,11 +4,11 @@ A full-stack web application that analyzes any stock ticker using **8 specialize
 
 ## Screenshot
 
-*(Add a screenshot here after your first run)*
+![App Demo showing the PR reviewer](images/finsight-1.png)(images/finsight-2.png)
 
 ---
 
-## Featuressss
+## Features
 
 - **8 Specialized Agents**: Market Analyst, News Analyst, Sentiment Analyst, Technical Analyst, Fundamentals Analyst, Bull Researcher, Bear Researcher, Portfolio Manager
 - **Live Streaming**: Watch agents work in real-time via SSE — no page refresh needed
