@@ -5,7 +5,7 @@ import PriceChart    from './components/PriceChart.jsx'
 import ReportCard    from './components/ReportCard.jsx'
 import VerdictBanner from './components/VerdictBanner.jsx'
 
-const BACKEND_URL = 'http://localhost:5001'
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5001'
 
 const AGENT_ORDER = [
   { key: 'market_agent',      label: 'Market'       },

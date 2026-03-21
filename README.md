@@ -4,8 +4,8 @@ A full-stack web application that analyzes any stock ticker using **8 specialize
 
 ## Screenshot
 
-![App Demo showing the PR reviewer](images/finsight-1.png)
-![App Demo showing the PR reviewer](images/finsight-2.png)
+![App Demo showing the PR reviewer](media/finsight_demo.gif)
+
 
 ---
 

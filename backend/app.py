@@ -51,9 +51,10 @@ import cache as cache_module
 
 app = Flask(__name__)
 CORS(app, origins=[
-    "http://localhost:5173",   # Vite dev server
+    "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "null",                    # file:// origin for the old HTML file
+    "https://*.vercel.app",    # your Vercel frontend
+    os.getenv("FRONTEND_URL", ""),  # set this in Railway env vars
 ])
 
 
