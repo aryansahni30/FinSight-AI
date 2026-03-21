@@ -8,7 +8,7 @@ A full-stack web application that analyzes any stock ticker using **8 specialize
 
 ---
 
-## Features
+## Featuressss
 
 - **8 Specialized Agents**: Market Analyst, News Analyst, Sentiment Analyst, Technical Analyst, Fundamentals Analyst, Bull Researcher, Bear Researcher, Portfolio Manager
 - **Live Streaming**: Watch agents work in real-time via SSE — no page refresh needed
