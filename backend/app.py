@@ -50,12 +50,7 @@ from agents import (
 import cache as cache_module
 
 app = Flask(__name__)
-CORS(app, origins=[
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://*.vercel.app",    # your Vercel frontend
-    os.getenv("FRONTEND_URL", ""),  # set this in Railway env vars
-])
+CORS(app, origins="*")
 
 
 # ---------------------------------------------------------------------------
@@ -332,7 +327,8 @@ def analyze(symbol: str):
         mimetype="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",  # Disable Nginx buffering for SSE
+            "X-Accel-Buffering": "no",
+            "Access-Control-Allow-Origin": "*",
         },
     )
 
