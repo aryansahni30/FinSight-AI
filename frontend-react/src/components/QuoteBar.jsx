@@ -30,7 +30,7 @@ export default function QuoteBar({ quote, overview }) {
             {overview?.name || quote.symbol || 'Stock'}
           </p>
           <div className="flex items-baseline gap-2.5">
-            <span className="num text-4xl font-bold text-slate-900">${fmt(quote.price)}</span>
+            <span className="num text-4xl font-bold text-white">${fmt(quote.price)}</span>
             <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold num ${
               isUp
                 ? 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200'
@@ -62,10 +62,10 @@ export default function QuoteBar({ quote, overview }) {
         <div className="flex-1 min-w-0">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
-              { label: 'Open',   value: `$${fmt(quote.open)}`,  color: 'text-slate-800' },
-              { label: 'High',   value: `$${fmt(quote.high)}`,  color: 'text-emerald-700' },
-              { label: 'Low',    value: `$${fmt(quote.low)}`,   color: 'text-rose-600' },
-              { label: 'Volume', value: fmtVol(quote.volume),   color: 'text-slate-800' },
+              { label: 'Open',   value: `$${fmt(quote.open)}`,  color: 'text-white' },
+              { label: 'High',   value: `$${fmt(quote.high)}`,  color: 'text-emerald-400' },
+              { label: 'Low',    value: `$${fmt(quote.low)}`,   color: 'text-rose-400' },
+              { label: 'Volume', value: fmtVol(quote.volume),   color: 'text-white' },
             ].map(({ label, value, color }) => (
               <div key={label} className="metric-card">
                 <p className="text-[9px] uppercase tracking-wider text-slate-400 font-semibold mb-1">{label}</p>
@@ -85,7 +85,7 @@ export default function QuoteBar({ quote, overview }) {
               ].filter(m => m.show).map(({ label, value }) => (
                 <div key={label} className="metric-card">
                   <p className="text-[9px] uppercase tracking-wider text-slate-400 font-semibold mb-1">{label}</p>
-                  <p className="num text-sm font-bold text-indigo-700">{value}</p>
+                  <p className="num text-sm font-bold text-indigo-300">{value}</p>
                 </div>
               ))}
             </div>
