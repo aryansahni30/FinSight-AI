@@ -104,7 +104,7 @@ export default function PriceChart({ prices, symbol, sma50, sma200, quote }) {
           <div>
             <p className="section-label mb-0.5">Price Chart</p>
             <div className="flex items-baseline gap-2">
-              <span className="num text-xl font-bold text-slate-900">${fmt(lastClose)}</span>
+              <span className="num text-xl font-bold text-white">${fmt(lastClose)}</span>
               <span className={`num text-xs font-bold px-2 py-0.5 rounded-full ${
                 isUp
                   ? 'bg-emerald-100 text-emerald-700'
